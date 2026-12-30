@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play Divine Gambit with me</title>
+<meta name="description" content="Two lawns, one battle. Tap to play together.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Play Divine Gambit with me">
+<meta property="og:description" content="Two lawns, one battle. Tap to play together.">
+<meta property="og:image" content="https://kylemcxd.github.io/preview.jpg">
+<meta property="og:url" content="https://kylemcxd.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1a55">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+/* Letters: Cinzel and EB Garamond, SIL Open Font License 1.1 */
+@font-face{font-family:Cinzel;src:url(cinzel.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Garamond;src:url(garamond.ttf);font-weight:600;font-display:swap}
+:root{--w:max(100vw,min(244vw,1700px))}
+*{box-sizing:border-box}
+html{background:#4a2f6d}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;background:url(ground.png) center bottom/var(--w) 100% no-repeat;color:#fffdf4;font:600 20px/1.35 Garamond,Georgia,serif;text-align:center;-webkit-text-size-adjust:100%}
+img{image-rendering:pixelated;display:block}
+.top{background:url(sky.png) center/var(--w) 100% no-repeat;padding:calc(env(safe-area-inset-top) + 28px) 16px 0}
+.top img{margin:auto;width:min(62vw,300px);height:auto}
+.scene{overflow:hidden;position:relative;height:calc(var(--w)*.434)}
+.scene img{position:absolute;left:50%;top:0;width:var(--w);max-width:none;height:auto;transform:translateX(-50%)}
+main{position:relative;width:min(92vw,460px);margin:calc(var(--w)*-.135) auto 40px;padding:26px 22px 24px;background:#2c1a63;border:3px solid #f2d9a4;box-shadow:0 0 0 3px #1c0e30,0 10px 0 3px rgba(28,14,48,.35)}
+h1{font:700 27px/1.15 Cinzel,Georgia,serif;margin:0 0 6px;color:#ffe9a8;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:balance}
+.key{display:block;width:100%;font:700 24px/1 Cinzel,Georgia,serif;color:#fffdf4;text-decoration:none;text-shadow:0 2px 0 #1c0e30,2px 0 0 #1c0e30,-2px 0 0 #1c0e30,0 -2px 0 #1c0e30,0 4px 0 #1c0e30;padding:12px 4px 14px;margin:0 0 14px;border:18px solid transparent;border-image:url(gold.png) 10 fill/18px stretch;image-rendering:pixelated;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.key.two{border-image-source:url(violet.png);font-size:18px;padding:6px 4px 8px}
+.key:active{transform:scale(.97)} .key:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.code{font:700 34px/1 Cinzel,Georgia,serif;letter-spacing:.14em;text-indent:.14em;color:#ffe08a;background:#1c0a34;border:3px solid #f7c23f;padding:14px 4px;margin:0 0 14px;user-select:all;-webkit-user-select:all}
+small{display:block;font-size:17px;line-height:1.35;color:#d9cff2;text-wrap:balance}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt="Divine Gambit" width="124" height="72"></div>
+<div class="scene"><img src="scene.png" alt="" width="1320" height="574"></div>
+<main>
+<h1 id="head">Two lawns, one battle</h1>
+<p id="line">Play Divine Gambit together with a friend.</p>
+<a class="key" id="open" href="divinegambit://open" hidden>Open the game</a>
+<div id="room" hidden><div class="code" id="code"></div><button class="key two" id="copy" type="button">Copy code</button></div>
+<small id="help">Divine Gambit is a game for iPhone. It is still being tested.</small>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), f = q.get("f") || "", r = (q.get("r") || "").toUpperCase(), $ = function (i) { return document.getElementById(i); };
+  var friend = /^[A-Za-z0-9]{10,40}$/.test(f), room = /^[A-Z0-9]{6}$/.test(r), ko = /^ko/i.test(navigator.language || "");
+  var t = ko ? {
+    head: "함께 싸워요", line: "친구와 함께 디바인 갬빗을 플레이하세요.", open: "게임 열기", copy: "코드 복사", done: "복사했어요",
+    fh: "친구가 되고 싶어 해요", fl: "게임을 열고 친구 요청을 보내세요.", rh: "친구가 기다리고 있어요", rl: "게임을 열면 바로 친구의 방으로 가요.",
+    help: "디바인 갬빗은 iPhone 게임이며 아직 테스트 중이에요.", none: "아직 게임이 없나요? 테스트 중이니 친구에게 초대를 부탁하세요."
+  } : {
+    head: "Two lawns, one battle", line: "Play Divine Gambit together with a friend.", open: "Open the game", copy: "Copy code", done: "Copied",
+    fh: "Let's be friends", fl: "Open the game to send your friend request.", rh: "Your friend is waiting", rl: "Open the game and go straight to the room.",
+    help: "Divine Gambit is a game for iPhone. It is still being tested.", none: "No game yet? It is still being tested, so ask your friend to get you in."
+  };
+  if (ko) document.documentElement.lang = "ko";
+  $("head").textContent = room ? t.rh : friend ? t.fh : t.head; $("line").textContent = room ? t.rl : friend ? t.fl : t.line; $("help").textContent = room || friend ? t.none : t.help; $("open").textContent = t.open; $("copy").textContent = t.copy;
+  if (room || friend) { $("open").href = room ? "divinegambit://room/" + r : "divinegambit://add/" + f; $("open").hidden = false; }
+  if (room) {
+    $("code").textContent = r; $("room").hidden = false;
+    $("copy").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(r).then(function () { $("copy").textContent = t.done; setTimeout(function () { $("copy").textContent = t.copy; }, 1500); }, function () {}); };
+  }
+})();
+</script>
+</body>
+</html>
